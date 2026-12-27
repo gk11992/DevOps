@@ -1,6 +1,6 @@
 name: Demo Workflow
 on:
- workflow_dispatch:
+ push
 jobs:
  List-Preinstalled-version:
   runs-on: ubuntu-latest
