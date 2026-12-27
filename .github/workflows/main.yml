@@ -4,24 +4,24 @@ on:
 jobs:
  List-Preinstalled-version:
   runs-on: ubuntu-latest
-   steps:
-    - name: List Preinstalled version
-      run: |
-      cat /etc/os-release
-      bash --version
-      pwsh --version
-      python3 --version
-      node --version
-      mvn --version
-      nginx -v
-      git --version
-      gh --version
-      aws --version
-      docker --version
-      docker version
-      docker-credential-ecr-login -v
-      kubectl version --client
-      minikube version
-      helm version
-      ansible --version
-      google-chrome --version
+  steps:
+   - name: List Preinstalled version
+     run: |
+       cat /etc/os-release
+       bash --version
+       pwsh --version
+       python3 --version
+       node --version
+       mvn --version
+       nginx -v
+       git --version
+       gh --version
+       aws --version
+       docker --version
+       docker version
+       docker-credential-ecr-login -v
+       kubectl version --client
+       minikube version
+       helm version
+       ansible --version
+       google-chrome --version
