@@ -1,6 +1,5 @@
 name: Demo Workflow
-on:
- push:
+on: workflow_dispatch
 env:
  IMAGE_NAME: gk11992/github-calc
 jobs:
