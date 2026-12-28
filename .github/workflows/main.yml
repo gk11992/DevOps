@@ -1,27 +1,39 @@
 name: Demo Workflow
 on:
- push
+ push:
+env:
+ IMAGE_NAME: gk11992/github-calc
 jobs:
- List-Preinstalled-version:
+ Build-Docker-Image:
   runs-on: ubuntu-latest
   steps:
-   - name: List Preinstalled version
-     run: |
-       cat /etc/os-release
-       bash --version
-       pwsh --version
-       python3 --version
-       node --version
-       mvn --version
-       nginx -v
-       git --version
-       gh --version
-       aws --version
-       docker --version
-       docker version
-       docker-credential-ecr-login -v
-       kubectl version --client
-       minikube version
-       helm version
-       ansible --version
-       google-chrome --version
+    - name: Clone the repo into the Runner
+      uses: actions/checkout@v7
+    - name: Build Docker Image
+      run: docker build -t ${{env.IMAGE_NAME}}:v${{github.run_attempt}} .
+    - name: Docker login
+      run: echo "${{secrets.DOCKER_PASSWORD}}" | docker login -u "${{vars.DOCKER_USERNAME}}" --password-stdin
+    - name: Push Docker Image
+      run: docker push ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
+ Deploy-Docker-Container:
+  needs: Build-Docker-Image
+  runs-on: ubuntu-latest
+  steps:
+    - name: SSH EC2 Instance server
+      uses: appleboy/ssh-action@v1
+      with:
+       host: ${{vars.HOSTNAME}}
+       username: ${{vars.USERNAME}}
+       key: ${{secrets.KEY}}
+       port: 22
+       script: |
+        whoami
+        set -e
+        echo "${{secrets.DOCKER_PASSWORD}}" | docker login -u "${{vars.DOCKER_USERNAME}}" --password-stdin
+        docker images
+        docker ps -a
+        docker pull ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
+        docker run -d --name app${{github.run_attempt}} -p 8${{github.run_attempt}}:5000 ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
+        sleep 10
+        docker ps -a
+        curl --fail http://localhost:8${{github.run_attempt}}
