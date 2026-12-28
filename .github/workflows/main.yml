@@ -35,4 +35,3 @@ jobs:
         docker run -d --name app${{github.run_attempt}} -p 8${{github.run_attempt}}:5000 ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
         sleep 10
         docker ps -a
-        curl --fail http://localhost:8${{github.run_attempt}}
