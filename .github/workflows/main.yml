@@ -1,5 +1,5 @@
 name: Demo Workflow
-on: workflow_dispatch
+on: push
 env:
  IMAGE_NAME: gk11992/github-calc
 jobs:
@@ -32,6 +32,6 @@ jobs:
         docker images
         docker ps -a
         docker pull ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
-        docker run -d --name app${{github.run_attempt}} -p 8${{github.run_attempt}}:5000 ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
+        docker run -d --name app${{github.run_number}} -p 8${{github.run_number}}:5000 ${{env.IMAGE_NAME}}:v${{github.run_attempt}}
         sleep 10
         docker ps -a
