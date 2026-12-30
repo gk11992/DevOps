@@ -31,7 +31,7 @@ jobs:
        script: |
         set -e
         whoami
-        sudo systemctl status docker
+        sudo systemctl status docker --no-pager
         echo "${{secrets.DOCKER_PASSWORD}}" | docker login -u "${{vars.DOCKER_USERNAME}}" --password-stdin
         docker ps -a
         docker ps -a
