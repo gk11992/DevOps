@@ -43,7 +43,7 @@ jobs:
         done
         docker run -d --name app-v${{env.IMAGE_TAG}}.${{github.run_attempt}} -p $PORT:5000 ${{env.IMAGE_NAME}}:v${{env.IMAGE_TAG}}
         sleep 10
-        docker logs app${{env.IMAGE_TAG}}.${{github.run_attempt}} 2>&1
+        docker logs app-v${{env.IMAGE_TAG}}.${{github.run_attempt}} 2>&1
         docker ps -a
     - name: Create log file
       env:
