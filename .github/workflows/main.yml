@@ -64,7 +64,7 @@ jobs:
     - name: Download Artifact
       uses: actions/download-artifact@v8
       with:
-       name: EC2-CONTAINER-Artifact
+       name: ec2-container.log
     - name: AWS CLI Version in GitHub Runner
       run: aws --version
     - name: Login AWS and Copy S3 Logs
