@@ -30,21 +30,30 @@ jobs:
        capture_stdout: true
        script: |
         set -e
+        echo " 👤 Username"
         whoami
+        echo " 🐬 Docker Status"
         sudo systemctl status docker --no-pager
+        echo " 🫆 Docker Login"
         echo "${{secrets.DOCKER_PASSWORD}}" | docker login -u "${{vars.DOCKER_USERNAME}}" --password-stdin
+        echo " 🚢 Container Status"
         docker ps -a
-        docker ps -a
+        echo " ⬇️ Download Image from Docker Hub"
         docker pull ${{env.IMAGE_NAME}}:v${{env.IMAGE_TAG}}
+        echo " 🏞️ List Docker Images"
         docker images
         PORT=81
         while ss -ltn | grep -q ":$PORT "; do
           PORT=$((PORT+1))
         done
+        echo " 🚀 Run a Docker Container"
         docker run -d --name app-v${{env.IMAGE_TAG}}.${{github.run_attempt}} -p $PORT:5000 ${{env.IMAGE_NAME}}:v${{env.IMAGE_TAG}}
         sleep 10
-        docker logs app-v${{env.IMAGE_TAG}}.${{github.run_attempt}} 2>&1
+        echo " 🔍 Verify Runnig Docker Container"
         docker ps -a
+        echo " 📝 Container Log"
+        docker logs app-v${{env.IMAGE_TAG}}.${{github.run_attempt}} 2>&1
+        echo " 🖨️ Copying Log files to s3://gkn/GitHub-logs/$TIMESTAMP.log"
     - name: Create log file
       env:
         LOGS: ${{ steps.ssh.outputs.stdout }}
