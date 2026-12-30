@@ -56,15 +56,14 @@ jobs:
       with:
        name: EC2-CONTAINER-Artifact
        path: logs-app${{env.IMAGE_TAG}}.${{github.run_attempt}}/
-       archive: false
  Copy-Logs-S3:
   needs: Deploy-Docker-Container
   runs-on: ubuntu-latest
   steps:
     - name: Download Artifact
-      uses: actions/download-artifact@v8
+      uses: actions/download-artifact@v7
       with:
-       name: ec2-container.log
+       name: EC2-CONTAINER-Artifact
     - name: AWS CLI Version in GitHub Runner
       run: aws --version
     - name: Login AWS and Copy S3 Logs
