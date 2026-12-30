@@ -62,7 +62,7 @@ jobs:
   runs-on: ubuntu-latest
   steps:
     - name: Download Artifact
-      uses: actions/download-artifact@v7
+      uses: actions/download-artifact@v8
       with:
        name: EC2-CONTAINER-Artifact
     - name: AWS CLI Version in GitHub Runner
